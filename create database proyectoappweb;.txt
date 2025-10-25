@@ -1,0 +1,42 @@
+create database proyectoappweb;
+
+use proyectoappweb;
+
+create table tb_marcas(
+idmarca	int not null primary key,
+descripcion varchar(45)
+);
+
+insert into tb_marcas values (1, 'Nike');
+insert into tb_marcas values (2, 'Puma');
+insert into tb_marcas values (3, 'Adidas');
+insert into tb_marcas values (4, 'Vans');
+insert into tb_marcas values (5, 'Jordan');
+
+select * from tb_marcas;
+
+create table tb_productos(
+id_prod char(5) not null,
+des_prod varchar(45) not null,
+stk_prod int,
+pre_prod decimal(8,2) not null,
+idmarca int,
+primary key (id_prod), 
+constraint fk_marca foreign key (idmarca) references tb_marcas(idmarca)
+);
+
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('001','Air Max Alpha',20,180.5,1);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('002','Court Vision Low',50,150.9,1);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('003','Shuffle',80,149.0,2);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('004','Kaia 2.0',70,159.0,2);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('005','Duramo Speed',100,349.0,3);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('006','Ultra Energy',20,151.2,3);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('007','Old Skool Stack',40,219.0,4);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('008','Slip-On Blanco',50,199.0,4);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('009','Air Jordan 3 Retro',60,669.9,5);
+insert into tb_productos(id_prod,des_prod,stk_prod,pre_prod,idmarca) values ('010','Air Jordan 4 Net',10,899.9,5);
+
+select * from tb_productos;
+select * from tb_usuarios;
+select * from rol;
+/*login de usuarios*/
